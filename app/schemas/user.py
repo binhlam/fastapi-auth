@@ -7,7 +7,6 @@ class UserCreate(BaseModel):
   first_name: str = Field(min_length=1)
   last_name: str = Field(min_length=1)
   password: str = Field(min_length=6)
-  role: str
   phone_number: str = Field(min_length=9)
 
   class Config:
@@ -18,7 +17,6 @@ class UserCreate(BaseModel):
               'first_name': '',
               'last_name': '',
               'password': '',
-              'role': '',
               'phone_number': ''
           }
       }

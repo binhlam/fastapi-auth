@@ -19,7 +19,7 @@ user_dependency = Annotated[dict, Depends(get_current_user)]
 async def read_all(db: db_dependency,
                    current_user: user_dependency):
   if current_user.role != 'admin':
-    raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
-                        detail='Unauthorized admin!')
+    raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,
+                        detail='Admin role required.')
   
   return todo_repo.get_todos(db=db)

@@ -29,10 +29,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v5
         with:
           python-version: '3.9'
       
@@ -51,6 +51,8 @@ jobs:
         run: |
           echo ENV=test >> .env
           echo DATABASE_URL=postgresql://postgres:postgres@localhost:5432/todo_test >> .env
+          echo SECRECT_KEY=ci-only-test-secret-not-used-anywhere-else >> .env
+          echo ALGORITHM=HS256 >> .env
       
       - name: Apply Alembic migrations
         run: |

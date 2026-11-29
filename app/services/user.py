@@ -26,9 +26,6 @@ def get_user_by_username(db: Session, username: str):
 
   return user
 
-def get_admin(db: Session):
-  return user_repo.get_user_by_id(db=db, user_id=1)
-
 def get_user_by_id(db: Session, current_user: User, user_id: int):
   if current_user.role != 'admin':
     if current_user.id != user_id:
@@ -48,7 +45,7 @@ def create_user(db: Session, user_create: UserCreate):
     first_name=user_create.first_name,
     last_name=user_create.last_name,
     hashed_password=bcrypt_context.hash(user_create.password),
-    role=user_create.role,
+    role='user',
     phone_number=user_create.phone_number
   )
   user = user_repo.create_user(db=db, user=user)

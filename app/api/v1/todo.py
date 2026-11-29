@@ -32,14 +32,13 @@ async def get_todos(db: db_dependency,
 async def get_todo_by_id(db: db_dependency,
                          current_user: user_dependency, 
                          todo_id: int):
-  todo = todo_service.get_todo(db=db, todo_id=todo_id)
-  if not todo:
+  try:
+    return todo_service.get_todo(db=db, current_user=current_user, todo_id=todo_id)
+  except RecordNotFound:
     raise HTTPException(
       status_code=status.HTTP_404_NOT_FOUND, 
       detail='Record not found.'
     )
-  
-  return todo
 
 @router.post("/todos", status_code=status.HTTP_201_CREATED)
 async def create(db: db_dependency,
@@ -61,7 +60,7 @@ async def update(db: db_dependency,
                  todo_id: int,
                  request: TodoUpdate):
   try:
-    todo_service.update_todo(db=db, todo_id=todo_id, todo_update=request)
+    todo_service.update_todo(db=db, current_user=current_user, todo_id=todo_id, todo_update=request)
   except RecordNotFound:
     raise HTTPException(
       status_code=status.HTTP_404_NOT_FOUND, 
@@ -79,7 +78,7 @@ async def delete(db: db_dependency,
                  current_user: user_dependency,
                  todo_id: int):
   try:
-    todo_service.delete_todo(db=db, todo_id=todo_id)
+    todo_service.delete_todo(db=db, current_user=current_user, todo_id=todo_id)
   except RecordNotFound:
     raise HTTPException(
       status_code=status.HTTP_404_NOT_FOUND, 

@@ -60,7 +60,7 @@ def init_admin():
     phone_number='0911234567'
   )
   db = TestSessionLocal()
-  db.add(user)
+  db.add(admin)
   db.commit()
 
   return admin
