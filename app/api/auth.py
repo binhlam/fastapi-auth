@@ -33,9 +33,10 @@ async def register(db: db_dependency,
 async def sign_in(db: db_dependency,
                   form_data: Annotated[OAuth2PasswordRequestForm, Depends()]):
     user = auth_service.authenticate_user(db=db, username=form_data.username, password=form_data.password)
-    if user is None:
+    if not user:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
-                            detail='Failed Authentication')
+                            detail='Failed Authentication',
+                            headers={'WWW-Authenticate': 'Bearer'})
 
     try:
         access_token = auth_service.generate_access_token(user.username,

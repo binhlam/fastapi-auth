@@ -8,7 +8,7 @@ def get_todo_by_id(db: Session, todo_id: int):
   return db.query(Todo).filter(Todo.id == todo_id).first()
 
 def get_todo_by_user_id(db: Session, user_id: int):
-    return db.query(Todo).filter(Todo.owner_id == user_id).first()
+    return db.query(Todo).filter(Todo.owner_id == user_id).all()
 
 def get_todos(db: Session, skip: int = 0, limit: int = 20):
     return db.query(Todo).offset(skip).limit(limit).all()
